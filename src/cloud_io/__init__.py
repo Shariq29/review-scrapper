@@ -1,8 +1,14 @@
 import pandas as pd
-from database_connect import mongo_operation as mongo
 import os, sys
 from src.constants import *
 from src.exception import CustomException
+from pymongo import MongoClient
+
+MONGO_URL = os.getenv("MONGO_URL")
+
+client = MongoClient(MONGO_URL)
+db = client["review_db"]
+collection = db["reviews"]
 
 
 class MongoIO:
